@@ -739,7 +739,10 @@ if __name__ == '__main__':
         elif sys.argv[1] == "tuna" and sys.argv[2]:
             print("=== start tuna ===")
             tuna.run_tuna(5000,sys.argv[2])
-    app.run(host="0.0.0.0",debug=True)
+    # use_reloader=False: Colab ships watchdog, and with it the reloader restarts
+    # the server whenever a .py file appears, e.g. the temp files TensorFlow
+    # writes to /tmp during fit(), which kills the training thread.
+    app.run(host="0.0.0.0",debug=True,use_reloader=False)
     #socketio.run(app,debug=True,port=8888)
     #data = {"project_id" : "project-sss-mRshh0"}
     #training_task(data,report_queue)
